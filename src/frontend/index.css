@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.22 0.005 250;
+    --foreground: 0.95 0.01 260;
+    --card: 0.18 0.008 250;
+    --card-foreground: 0.93 0.01 260;
+    --popover: 0.18 0.008 250;
+    --popover-foreground: 0.93 0.01 260;
+    --primary: 0.72 0.18 155;
+    --primary-foreground: 0.12 0.01 260;
+    --secondary: 0.26 0.01 250;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.24 0.008 250;
+    --muted-foreground: 0.55 0.015 260;
+    --accent: 0.78 0.15 85;
+    --accent-foreground: 0.12 0.01 260;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0.005 260;
+    --border: 0.28 0.01 250;
+    --input: 0.28 0.01 250;
+    --ring: 0.72 0.18 155;
+    --radius: 0.5rem;
+    --chart-1: 0.72 0.18 155;
+    --chart-2: 0.78 0.15 85;
+    --chart-3: 0.65 0.2 200;
+    --chart-4: 0.75 0.18 320;
+    --chart-5: 0.65 0.22 25;
+    --sidebar: 0.16 0.01 250;
+    --sidebar-foreground: 0.88 0.01 260;
+    --sidebar-primary: 0.72 0.18 155;
+    --sidebar-primary-foreground: 0.12 0.01 260;
+    --sidebar-accent: 0.22 0.01 250;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.25 0.01 250;
+    --sidebar-ring: 0.72 0.18 155;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image: 
+      radial-gradient(ellipse at 20% 10%, oklch(0.24 0.04 155 / 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, oklch(0.2 0.03 250 / 0.4) 0%, transparent 50%);
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.18 0.008 250);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.02 250);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.72 0.18 155 / 0.6);
+}
+
+/* Glass card */
+.glass-card {
+  background: oklch(0.2 0.01 250 / 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid oklch(0.32 0.015 250 / 0.5);
+}
+
+/* Noise texture overlay */
+.noise-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
